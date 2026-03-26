@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios JS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    
+    .instructions {
+      background: #e8f4fd;
+      padding: 20px;
+      border-radius: 5px;
+      margin: 20px 0;
+      border-left: 4px solid #2196F3;
+    }
+    
+    .console-info {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      margin: 10px 0;
+    }
+    
+    .error {
+      color: #d32f2f;
+      font-weight: bold;
+    }
+    
+    .success {
+      color: #388e3c;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Exercícios JavaScript</h1>
+    
+    <div class="instructions">
+      <h2>Como executar os exercícios:</h2>
+      <ol>
+        <li>Abra o Console do navegador pressionando <strong>F12</strong> ou <strong>Ctrl+Shift+I</strong></li>
+        <li>Clique na aba <strong>Console</strong></li>
+        <li>Os resultados dos exercícios aparecerão automaticamente</li>
+      </ol>
+    </div>
+    
+    <div class="console-info">
+      <p><strong>Atalhos para abrir o console:</strong></p>
+      <ul>
+        <li><strong>Chrome/Edge:</strong> F12 ou Ctrl+Shift+I</li>
+        <li><strong>Firefox:</strong> F12 ou Ctrl+Shift+K</li>
+        <li><strong>Safari:</strong> Cmd+Option+C (primeiro ative o menu Desenvolver)</li>
+      </ul>
+    </div>
+    
+    <div id="status">
+      <p>Aguardando carregamento dos scripts...</p>
+    </div>
+  </div>
+
+  <!-- Scripts serão carregados após o DOM estar pronto -->
+  <script>
+    // Verifica se os arquivos JavaScript existem antes de carregar
+    document.addEventListener('DOMContentLoaded', function() {
+      const statusDiv = document.getElementById('status');
+      
+      // Tenta carregar os scripts
+      const loadScript = (src) => {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      };
+      
+      // Carrega os scripts sequencialmente
+      loadScript('app.js')
+        .then(() => {
+          console.log('✅ app.js carregado com sucesso!');
+          return loadScript('pedidos.js');
+        })
+        .then(() => {
+          console.log('✅ pedidos.js carregado com sucesso!');
+          statusDiv.innerHTML = '<p class="success">✅ Todos os scripts foram carregados com sucesso! Verifique o console para ver os resultados.</p>';
+        })
+        .catch((error) => {
+          console.error('❌ Erro ao carregar scripts:', error);
+          statusDiv.innerHTML = '<p class="error">❌ Erro ao carregar os scripts JavaScript. Verifique se os arquivos app.js e pedidos.js existem na mesma pasta.</p>';
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Iniciar o Chrome em relação a localhost",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/dist"
+    }
+  ]
+}
